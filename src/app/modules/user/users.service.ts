@@ -9,24 +9,33 @@ export class UsersService {
   constructor(@Inject('DATABASE') private readonly db: Database) {}
 
   async findOrCreate(dto: CreateUserDto): Promise<User> {
-    const [existingUser] = await this.db
-      .select()
-      .from(users)
-      .where(eq(users.tgId, dto.tgId));
+    const now = new Date();
 
-    if (existingUser) {
-      return existingUser;
-    }
+    await this.db
+      .insert(users)
+      .values(dto)
+      .onDuplicateKeyUpdate({
+        set: {
+          username: dto.username,
+          firstName: dto.firstName,
+          lastName: dto.lastName,
+          langCode: dto.langCode
+        }
+      });
 
-    await this.db.insert(users).values(dto);
-    const [newUser] = await this.db
-      .select()
-      .from(users)
-      .where(eq(users.tgId, dto.tgId));
-    return newUser!;
+    return {
+      tgId: dto.tgId,
+      username: dto.username,
+      firstName: dto.firstName,
+      lastName: dto.lastName,
+      langCode: dto.langCode,
+      isActive: true,
+      createdAt: now,
+      updatedAt: now
+    };
   }
 
-  async findByTgId(tgId: string): Promise<User | null> {
+  async findByTgId(tgId: number): Promise<User | null> {
     const [user] = await this.db
       .select()
       .from(users)

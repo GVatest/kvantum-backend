@@ -1,52 +1,73 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "a6659020-be58-4bb1-9ee6-bafd388b5935",
+  "id": "67b28bd1-1816-4af8-bacb-3d5ab8fe40c2",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
-    "AccountTokens": {
-      "name": "AccountTokens",
+    "MortgageCalculations": {
+      "name": "MortgageCalculations",
       "columns": {
         "id": {
           "name": "id",
-          "type": "char(36)",
+          "type": "serial",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "mortgageProfileId": {
+          "name": "mortgageProfileId",
+          "type": "bigint unsigned",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "accountId": {
-          "name": "accountId",
-          "type": "char(36)",
+        "monthlyPayment": {
+          "name": "monthlyPayment",
+          "type": "decimal(15,2)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "token": {
-          "name": "token",
+        "totalPayment": {
+          "name": "totalPayment",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "totalOverpaymentAmount": {
+          "name": "totalOverpaymentAmount",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "possibleTaxDeduction": {
+          "name": "possibleTaxDeduction",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "savingsDueMotherCapital": {
+          "name": "savingsDueMotherCapital",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "recommendedIncome": {
+          "name": "recommendedIncome",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "paymentSchedule": {
+          "name": "paymentSchedule",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false
-        },
-        "expiresAt": {
-          "name": "expiresAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "ip": {
-          "name": "ip",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "userAgent": {
-          "name": "userAgent",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
           "autoincrement": false
         },
         "createdAt": {
@@ -67,11 +88,33 @@
           "default": "(now())"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "idx_mortgageCalculations_profileId": {
+          "name": "idx_mortgageCalculations_profileId",
+          "columns": [
+            "mortgageProfileId"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "MortgageCalculations_mortgageProfileId_MortgageProfiles_id_fk": {
+          "name": "MortgageCalculations_mortgageProfileId_MortgageProfiles_id_fk",
+          "tableFrom": "MortgageCalculations",
+          "tableTo": "MortgageProfiles",
+          "columnsFrom": [
+            "mortgageProfileId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {
-        "AccountTokens_id": {
-          "name": "AccountTokens_id",
+        "MortgageCalculations_id": {
+          "name": "MortgageCalculations_id",
           "columns": [
             "id"
           ]
@@ -80,26 +123,75 @@
       "uniqueConstraints": {},
       "checkConstraint": {}
     },
-    "Accounts": {
-      "name": "Accounts",
+    "MortgageProfiles": {
+      "name": "MortgageProfiles",
       "columns": {
         "id": {
           "name": "id",
-          "type": "char(36)",
+          "type": "serial",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "userId": {
+          "name": "userId",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "login": {
-          "name": "login",
-          "type": "varchar(255)",
+        "propertyPrice": {
+          "name": "propertyPrice",
+          "type": "decimal(15,2)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "password": {
-          "name": "password",
-          "type": "varchar(255)",
+        "propertyType": {
+          "name": "propertyType",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "downPaymentAmount": {
+          "name": "downPaymentAmount",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "matCapitalAmount": {
+          "name": "matCapitalAmount",
+          "type": "decimal(15,2)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "matCapitalIncluded": {
+          "name": "matCapitalIncluded",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mortgageTermYears": {
+          "name": "mortgageTermYears",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "interestRate": {
+          "name": "interestRate",
+          "type": "decimal(7,4)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hash": {
+          "name": "hash",
+          "type": "char(64)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -122,24 +214,46 @@
           "default": "(now())"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "idx_mortgageProfiles_userId": {
+          "name": "idx_mortgageProfiles_userId",
+          "columns": [
+            "userId"
+          ],
+          "isUnique": false
+        },
+        "idx_mortgageProfiles_hash": {
+          "name": "idx_mortgageProfiles_hash",
+          "columns": [
+            "hash"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "MortgageProfiles_userId_Users_tgId_fk": {
+          "name": "MortgageProfiles_userId_Users_tgId_fk",
+          "tableFrom": "MortgageProfiles",
+          "tableTo": "Users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "tgId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {
-        "Accounts_id": {
-          "name": "Accounts_id",
+        "MortgageProfiles_id": {
+          "name": "MortgageProfiles_id",
           "columns": [
             "id"
           ]
         }
       },
-      "uniqueConstraints": {
-        "Accounts_login_unique": {
-          "name": "Accounts_login_unique",
-          "columns": [
-            "login"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "checkConstraint": {}
     },
     "RefreshTokens": {
@@ -147,21 +261,21 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "char(36)",
+          "type": "serial",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false
+          "autoincrement": true
         },
-        "token": {
-          "name": "token",
-          "type": "text",
+        "tokenHash": {
+          "name": "tokenHash",
+          "type": "char(64)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
         "userId": {
           "name": "userId",
-          "type": "varchar(255)",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -172,41 +286,39 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
-        },
-        "ip": {
-          "name": "ip",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "userAgent": {
-          "name": "userAgent",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "createdAt": {
-          "name": "createdAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(now())"
-        },
-        "updatedAt": {
-          "name": "updatedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "onUpdate": true,
-          "default": "(now())"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "idx_refreshTokens_userId": {
+          "name": "idx_refreshTokens_userId",
+          "columns": [
+            "userId"
+          ],
+          "isUnique": false
+        },
+        "idx_refreshTokens_tokenHash": {
+          "name": "idx_refreshTokens_tokenHash",
+          "columns": [
+            "tokenHash"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "RefreshTokens_userId_Users_tgId_fk": {
+          "name": "RefreshTokens_userId_Users_tgId_fk",
+          "tableFrom": "RefreshTokens",
+          "tableTo": "Users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "tgId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {
         "RefreshTokens_id": {
           "name": "RefreshTokens_id",
@@ -223,7 +335,7 @@
       "columns": {
         "tgId": {
           "name": "tgId",
-          "type": "varchar(255)",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -252,13 +364,6 @@
         "langCode": {
           "name": "langCode",
           "type": "varchar(10)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "invitedBy": {
-          "name": "invitedBy",
-          "type": "varchar(255)",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
