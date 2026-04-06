@@ -1,13 +1,12 @@
-import { Module } from "@nestjs/common";
-import { PassportModule } from "@nestjs/passport";
-import { JwtModule } from "@nestjs/jwt";
-import { ConfigModule, ConfigService } from "@nestjs/config";
-import type { StringValue } from "ms";
-import { UsersModule } from "../user/users.module";
-import { AuthController } from "./auth.controller";
-import { AuthService } from "./auth.service";
-import { JwtStrategy } from "./strategies/jwt.strategy";
-import { JwtAuthGuard } from "./guards/jwt-auth.guard";
+import { Module } from '@nestjs/common';
+import { PassportModule } from '@nestjs/passport';
+import { JwtModule } from '@nestjs/jwt';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import type { StringValue } from 'ms';
+import { UsersModule } from '../user/users.module';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
   imports: [
@@ -15,19 +14,19 @@ import { JwtAuthGuard } from "./guards/jwt-auth.guard";
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>("JWT_SECRET"),
+        secret: configService.get<string>('JWT_SECRET'),
         signOptions: {
           expiresIn: configService.get<string>(
-            "JWT_ACCESS_EXPIRY",
-          ) as StringValue,
-        },
+            'JWT_ACCESS_EXPIRY'
+          ) as StringValue
+        }
       }),
-      inject: [ConfigService],
+      inject: [ConfigService]
     }),
-    UsersModule,
+    UsersModule
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],
-  exports: [AuthService],
+  exports: [AuthService]
 })
 export class AuthModule {}
