@@ -1,3 +1,4 @@
+import { AuthUser } from '../../auth/types/auth-user.type';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MortgageController } from '../mortgage.controller';
 import { MortgageService } from '../mortgage.service';
@@ -45,9 +46,9 @@ describe('MortgageController', () => {
         interestRate: 10
       };
 
-      const mockReq = { user: { userId: 123456 } } as any;
+      const mockUser: AuthUser = { userId: 123456, type: 'access' };
 
-      const result = await controller.create(dto, mockReq);
+      const result = await controller.create(dto, mockUser);
 
       expect(mortgageService.create).toHaveBeenCalledWith(123456, dto);
       expect(result).toEqual({ id: '42' });
@@ -56,9 +57,9 @@ describe('MortgageController', () => {
 
   describe('findOne', () => {
     it('extracts userId from request and delegates to service', async () => {
-      const mockReq = { user: { userId: 123456 } } as any;
+      const mockUser: AuthUser = { userId: 123456, type: 'access' };
 
-      const result = await controller.findOne(42, mockReq);
+      const result = await controller.findOne(42, mockUser);
 
       expect(mortgageService.findById).toHaveBeenCalledWith(42, 123456);
       expect(result).toHaveProperty('monthlyPayment');

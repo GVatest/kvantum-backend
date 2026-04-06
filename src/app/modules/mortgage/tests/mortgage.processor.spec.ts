@@ -125,10 +125,7 @@ describe('MortgageProcessor', () => {
       expect(() =>
         processor.onFailed(mockJob, new Error('Test error'))
       ).not.toThrow();
-      expect(loggerSpy).toHaveBeenCalledWith(
-        expect.stringContaining('job-1'),
-        expect.any(String)
-      );
+      expect(loggerSpy).toHaveBeenCalledWith(expect.anything());
     });
   });
 

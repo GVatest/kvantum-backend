@@ -1,3 +1,4 @@
+import { AuthUser } from '../../auth/types/auth-user.type';
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { UsersController } from '../users.controller';
@@ -37,9 +38,9 @@ describe('UsersController', () => {
 
   describe('getMe', () => {
     it('returns the authenticated user', async () => {
-      const mockReq = { user: { userId: 123456 } } as any;
+      const authUser: AuthUser = { userId: 123456, type: 'access' };
 
-      const result = await controller.getMe(mockReq);
+      const result = await controller.getMe(authUser);
 
       expect(usersService.findByTgId).toHaveBeenCalledWith(123456);
       expect(result).toEqual(mockUser);
@@ -47,9 +48,9 @@ describe('UsersController', () => {
 
     it('throws NotFoundException when user not found', async () => {
       (usersService.findByTgId as jest.Mock).mockResolvedValue(null);
-      const mockReq = { user: { userId: 999 } } as any;
+      const authUser: AuthUser = { userId: 999, type: 'access' };
 
-      await expect(controller.getMe(mockReq)).rejects.toThrow(
+      await expect(controller.getMe(authUser)).rejects.toThrow(
         NotFoundException
       );
     });
