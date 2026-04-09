@@ -7,7 +7,8 @@ import {
   Min,
   ValidationOptions,
   ValidationArguments,
-  registerDecorator
+  registerDecorator,
+  Max
 } from 'class-validator';
 import { PropertyType } from '../domain/mortgage.domain.types';
 
@@ -59,9 +60,11 @@ export class CreateMortgageProfileDto {
 
   @IsInt()
   @Min(1)
+  @Max(50)
   mortgageTermYears: number;
 
   @IsNumber()
   @Min(0)
+  @Max(100)
   interestRate: number;
 }
