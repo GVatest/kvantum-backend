@@ -9,7 +9,8 @@ import {
   mysqlTable,
   serial,
   timestamp,
-  varchar
+  varchar,
+  uniqueIndex
 } from 'drizzle-orm/mysql-core';
 import { users } from '../../user/schemas/users';
 
@@ -39,7 +40,7 @@ export const mortgageProfiles = mysqlTable(
   },
   table => [
     index('idx_mortgageProfiles_userId').on(table.userId),
-    index('idx_mortgageProfiles_hash').on(table.hash)
+    uniqueIndex('idx_mortgageProfiles_hash').on(table.hash)
   ]
 );
 
